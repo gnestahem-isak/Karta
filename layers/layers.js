@@ -39,14 +39,7 @@ var lyr_driftomrden_2 = new ol.layer.Vector({
     <img src="styles/legend/driftomrden_2_0.png" /> 1<br />\
     <img src="styles/legend/driftomrden_2_1.png" /> 2<br />\
     <img src="styles/legend/driftomrden_2_2.png" /> 3<br />\
-    <img src="styles/legend/driftomrden_2_3.png" /> 4<br />\
-    <img src="styles/legend/driftomrden_2_4.png" /> <br />\
-    <img src="styles/legend/driftomrden_2_5.png" /> extern<br />\
-    <img src="styles/legend/driftomrden_2_6.png" /> intern<br />\
-    <img src="styles/legend/driftomrden_2_7.png" /> GCAB<br />\
-    <img src="styles/legend/driftomrden_2_8.png" /> GFAB<br />\
-    <img src="styles/legend/driftomrden_2_9.png" /> GHAB<br />\
-    <img src="styles/legend/driftomrden_2_10.png" /> Heureka<br />' });
+    <img src="styles/legend/driftomrden_2_3.png" /> 4<br />' });
 var format_vintervgtotalyta_3 = new ol.format.GeoJSON();
 var features_vintervgtotalyta_3 = format_vintervgtotalyta_3.readFeatures(json_vintervgtotalyta_3, 
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
@@ -59,7 +52,7 @@ var lyr_vintervgtotalyta_3 = new ol.layer.Vector({
                 source:jsonSource_vintervgtotalyta_3, 
                 style: style_vintervgtotalyta_3,
                 popuplayertitle: 'vinterväg totalyta',
-                interactive: true,
+                interactive: false,
                 title: '<img src="styles/legend/vintervgtotalyta_3.png" /> vinterväg totalyta'
             });
 var format_vintervgytaperfastighet_4 = new ol.format.GeoJSON();
@@ -83,14 +76,14 @@ var group_Vintervg = new ol.layer.Group({
                                 title: 'Vinterväg'});
 var group_omrden = new ol.layer.Group({
                                 layers: [lyr_driftomrden_2,],
-                                fold: 'open',
+                                fold: 'close',
                                 title: 'områden'});
 var group_bakgrundskartor = new ol.layer.Group({
                                 layers: [lyr_GoogleRoad_0,lyr_GoogleSatellite_1,],
                                 fold: 'open',
                                 title: 'bakgrundskartor'});
 
-lyr_GoogleRoad_0.setVisible(true);lyr_GoogleSatellite_1.setVisible(false);lyr_driftomrden_2.setVisible(true);lyr_vintervgtotalyta_3.setVisible(true);lyr_vintervgytaperfastighet_4.setVisible(true);
+lyr_GoogleRoad_0.setVisible(true);lyr_GoogleSatellite_1.setVisible(false);lyr_driftomrden_2.setVisible(true);lyr_vintervgtotalyta_3.setVisible(false);lyr_vintervgytaperfastighet_4.setVisible(true);
 var layersList = [group_bakgrundskartor,group_omrden,group_Vintervg];
 lyr_driftomrden_2.set('fieldAliases', {'fid': 'fid', 'kommunnamn': 'kommunnamn', 'trakt': 'trakt', 'block': 'block', 'enhet': 'enhet', 'etikett': 'etikett', 'driftområde': 'driftområde', 'grönyteskötsel': 'grönyteskötsel', 'fastighetsnamn eget': 'fastighetsnamn eget', 'bolag': 'bolag', 'fastighetsnamn': 'fastighetsnamn', });
 lyr_vintervgtotalyta_3.set('fieldAliases', {'fid': 'fid', 'Length_gångbanor': 'Length_gångbanor', 'Length_2-4': 'Length_2-4', 'Length_4+': 'Length_4+', 'Total_area_m2': 'Total_area_m2', });
@@ -99,7 +92,7 @@ lyr_driftomrden_2.set('fieldImages', {'fid': 'TextEdit', 'kommunnamn': 'TextEdit
 lyr_vintervgtotalyta_3.set('fieldImages', {'fid': 'TextEdit', 'Length_gångbanor': 'TextEdit', 'Length_2-4': 'TextEdit', 'Length_4+': 'TextEdit', 'Total_area_m2': 'TextEdit', });
 lyr_vintervgytaperfastighet_4.set('fieldImages', {'etikett': 'TextEdit', 'driftområde': 'Range', 'fastighetsnamn eget': 'TextEdit', 'bolag': 'TextEdit', 'fastighetsnamn': 'TextEdit', 'area_m2': 'TextEdit', });
 lyr_driftomrden_2.set('fieldLabels', {'fid': 'no label', 'kommunnamn': 'no label', 'trakt': 'no label', 'block': 'no label', 'enhet': 'no label', 'etikett': 'no label', 'driftområde': 'no label', 'grönyteskötsel': 'no label', 'fastighetsnamn eget': 'no label', 'bolag': 'no label', 'fastighetsnamn': 'no label', });
-lyr_vintervgtotalyta_3.set('fieldLabels', {'fid': 'no label', 'Length_gångbanor': 'no label', 'Length_2-4': 'no label', 'Length_4+': 'no label', 'Total_area_m2': 'inline label - always visible', });
+lyr_vintervgtotalyta_3.set('fieldLabels', {'fid': 'hidden field', 'Length_gångbanor': 'hidden field', 'Length_2-4': 'hidden field', 'Length_4+': 'hidden field', 'Total_area_m2': 'inline label - always visible', });
 lyr_vintervgytaperfastighet_4.set('fieldLabels', {'etikett': 'hidden field', 'driftområde': 'hidden field', 'fastighetsnamn eget': 'no label', 'bolag': 'no label', 'fastighetsnamn': 'no label', 'area_m2': 'inline label - always visible', });
 lyr_vintervgytaperfastighet_4.on('precompose', function(evt) {
     evt.context.globalCompositeOperation = 'normal';
